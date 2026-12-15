@@ -9,15 +9,17 @@ def parse_due_date(text):
 
 
 def is_overdue(due, today):
-    return due <= today
+    return due < today
 
 
 def percent_done(tasks):
     done = len([t for t in tasks if t["done"]])
+    if not tasks:
+        return 0
     return round(done / len(tasks) * 100)
 
 
 def short_title(title, limit=20):
     if len(title) > limit:
-        return title[:limit - 1] + "..."
+        return title[:limit - 3] + "..."
     return title
