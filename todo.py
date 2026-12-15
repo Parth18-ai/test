@@ -15,7 +15,8 @@ def complete_task(tasks, task_id):
     for task in tasks:
         if task["id"] == task_id:
             task["done"] = True
-    return tasks
+            return tasks
+    raise ValueError(f"No task with id {task_id}")
 
 
 def remove_task(tasks, task_id):
@@ -24,7 +25,7 @@ def remove_task(tasks, task_id):
 
 
 def overdue_tasks(tasks, today):
-    return [t for t in tasks if is_overdue(parse_due_date(t["due"]), today)]
+    return [t for t in tasks if not t["done"] and is_overdue(parse_due_date(t["due"]), today)]
 
 
 def summary(tasks):
@@ -41,5 +42,8 @@ if __name__ == "__main__":
         tasks = add_task(title, due_text, tasks)
     elif command == "done":
         tasks = complete_task(tasks, int(input("Task id: ")))
+    elif command == "list":
+        for t in tasks:
+            print(t["id"], "[x]" if t["done"] else "[ ]", t["title"], t["due"])
     print(summary(tasks))
     save_tasks(tasks)
