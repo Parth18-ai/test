@@ -21,5 +21,7 @@ def percent_done(tasks):
 
 def short_title(title, limit=20):
     if len(title) > limit:
+        if limit <= 3:
+            return title[:limit]
         return title[:limit - 3] + "..."
     return title
